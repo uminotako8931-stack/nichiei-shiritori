@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><title>日英同時しりとり</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">二</span><div><strong>日英同時しりとり</strong><small>DUAL-LANGUAGE WORD CHAIN</small></div></div><button id="settingsBtn" class="ghost" aria-label="設定">⚙</button></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">JAPANESE × ENGLISH</div><h1>二つの言葉を、<br class="mobile">ひとつの鎖に。</h1><p>日本語の読みと英単語、両方が同時につながる名詞だけを使います。</p></section>
+<section class="status-panel" aria-live="polite"><div class="status-line"><span class="pulse"></span><span id="statusText">辞書の準備をしています</span></div><div class="progress-track"><div id="progressBar"></div></div><div class="status-sub" id="statusSub">JMdict の全英語版データを読み込みます。初回のみ時間がかかります。</div></section>
+<section class="game-panel">
+<div class="section-head"><div><span class="eyebrow">CHAIN BOARD</span><h2>ことばの列</h2></div><div class="counter"><b id="chainCount">0</b><span>WORDS</span></div></div>
+<div id="chain" class="chain"><div class="empty-state"><span class="empty-icon">↗</span><b>辞書の読み込み後に開始できます</b><small>日本語・英語の両方が一致する候補だけが並びます。</small></div></div>
+<div class="controls"><button id="startBtn" class="primary" disabled>ランダムに開始</button><button id="undoBtn" class="secondary" disabled>ひとつ戻す</button><button id="clearBtn" class="secondary" disabled>最初から</button></div>
+</section>
+<section class="play-panel">
+<div class="section-head"><div><span class="eyebrow">NEXT WORD</span><h2>次につながる単語</h2></div><span id="candidateCount" class="subtle">候補 0 件</span></div>
+<div class="endpoints"><div class="endpoint"><small>日本語の次の頭文字</small><strong id="jpNeed">－</strong></div><div class="endpoint"><small>English next letter</small><strong id="enNeed">－</strong></div></div>
+<div class="search-row"><input id="searchInput" type="search" placeholder="候補を検索（日本語 / English）" autocomplete="off"><button id="randomBtn" class="secondary" disabled>候補から抽選</button></div>
+<div id="candidates" class="candidates"><div class="muted">辞書を読み込むと候補が表示されます。</div></div>
+</section>
+<section class="manual-panel">
+<details><summary>単語を直接入力して追加</summary><div class="manual-grid"><label>日本語表記<input id="manualJp" placeholder="例：猫"></label><label>読み（ひらがな）<input id="manualReading" placeholder="例：ねこ"></label><label>英単語<input id="manualEn" placeholder="例：cat"></label></div><button id="manualAdd" class="secondary" disabled>この単語を追加</button><p class="hint">辞書に存在する名詞ペアか、直前の単語と両方つながるかを確認します。</p></details>
+</section>
+<footer><div>辞書：JMdict / EDRDG　·　名詞の語義を抽出</div><div>端末内で候補を検索します。入力した単語列は外部送信しません。</div></footer>
+</main>
+<dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><h2>設定</h2><button class="ghost" value="close">閉じる</button></div><label class="check"><input id="showReading" type="checkbox" checked> 読みを表示</label><label class="check"><input id="showMeanings" type="checkbox"> 意味を表示</label><label class="check"><input id="avoidUsed" type="checkbox" checked> 使用済み単語を候補から除外</label><hr><p class="hint">辞書データが取得できない場合は、下のボタンからJMdictのJSON ZIPを読み込めます。</p><label class="file-label">辞書ZIPを選択<input id="dictFile" type="file" accept=".zip,application/zip"></label></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="app.js"></script>
+</body></html>
